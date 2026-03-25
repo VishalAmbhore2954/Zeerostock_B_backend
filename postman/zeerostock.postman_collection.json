@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Zeerostock Backend APIs",
+    "_postman_id": "12345-abcde-67890-fghij",
+    "description": "Postman collection for Supplier and Inventory APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:2500"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Supplier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Supplier 1\",\n  \"city\": \"Pune\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/supplier",
+          "host": ["{{base_url}}"],
+          "path": ["api", "supplier"]
+        }
+      }
+    },
+    {
+      "name": "Create Inventory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_name\": \"Shirt\",\n  \"quantity\": 10,\n  \"price\": 100,\n  \"supplier_id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/inventory",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inventory"]
+        }
+      }
+    },
+    {
+      "name": "Get Inventory Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/inventory",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inventory"]
+        }
+      }
+    }
+  ]
+}
